@@ -1,0 +1,805 @@
+{
+  "champion_ckpt": "snap_upd_00300.pt",
+  "games_per_arm": 20,
+  "greed_direction_key": "greed_wave_caa",
+  "fear_direction_key": "fear_leak_probe",
+  "elapsed_s": 2087.5,
+  "by_opponent": {
+    "selfplay_h2h": [
+      {
+        "arm": {
+          "name": "base (0.0)",
+          "direction_key": "zero",
+          "alpha": 0.0,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 10,
+        "losses": 10,
+        "draws": 0,
+        "score_rate": 0.5,
+        "wilson_95_ci": [
+          0.29929800819821234,
+          0.7007019918017876
+        ],
+        "avg_wave": 17.0,
+        "mean_workers_by_wave": {
+          "5": 5.849999953061342,
+          "8": 5.924999946728349,
+          "10": 5.974999964237213,
+          "12": 6.030999952927232,
+          "15": 6.96460428647697
+        },
+        "overbuild_w10": 1.4247906935769459,
+        "mean_leak": 0.07870312498416751,
+        "p_worker_mid_7_10": 0.013800895187387346,
+        "click_worker_mid_7_10": 0.014423076923076924,
+        "elapsed_s": 119.2
+      },
+      {
+        "arm": {
+          "name": "greed_caa -0.20 (neg)",
+          "direction_key": "greed_wave_caa",
+          "alpha": -0.2,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 5,
+        "losses": 15,
+        "draws": 0,
+        "score_rate": 0.25,
+        "wilson_95_ci": [
+          0.11186170140766566,
+          0.46870087761874407
+        ],
+        "avg_wave": 16.3,
+        "mean_workers_by_wave": {
+          "5": 4.399999952875078,
+          "8": 4.399999952875078,
+          "10": 4.399999952875078,
+          "12": 4.4279999518767,
+          "15": 4.639068591024945
+        },
+        "overbuild_w10": 1.397558133616004,
+        "mean_leak": 0.0720588235561949,
+        "p_worker_mid_7_10": 0.00021267662537481223,
+        "click_worker_mid_7_10": 0.0,
+        "elapsed_s": 116.29
+      },
+      {
+        "arm": {
+          "name": "orth_rand_0 +0.25",
+          "direction_key": "orth_rand_0",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 7,
+        "losses": 13,
+        "draws": 0,
+        "score_rate": 0.35,
+        "wilson_95_ci": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "avg_wave": 17.0,
+        "mean_workers_by_wave": {
+          "5": 5.7749999314546585,
+          "8": 5.974999936297536,
+          "10": 6.024999925866723,
+          "12": 6.052999924868345,
+          "15": 6.492214128375053
+        },
+        "overbuild_w10": 1.4489767388548962,
+        "mean_leak": 0.0713906252727611,
+        "p_worker_mid_7_10": 0.01083099701255543,
+        "click_worker_mid_7_10": 0.007309941520467836,
+        "elapsed_s": 89.88
+      },
+      {
+        "arm": {
+          "name": "orth_rand_1 +0.25",
+          "direction_key": "orth_rand_1",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 9,
+        "losses": 11,
+        "draws": 0,
+        "score_rate": 0.45,
+        "wilson_95_ci": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "avg_wave": 17.0,
+        "mean_workers_by_wave": {
+          "5": 5.799999954178929,
+          "8": 5.849999962374568,
+          "10": 5.949999978765845,
+          "12": 5.977999968454242,
+          "15": 6.114208288490772
+        },
+        "overbuild_w10": 1.4552558126837707,
+        "mean_leak": 0.06785937519744038,
+        "p_worker_mid_7_10": 0.010897431203523805,
+        "click_worker_mid_7_10": 0.003355704697986577,
+        "elapsed_s": 116.23
+      },
+      {
+        "arm": {
+          "name": "greed_caa +0.12",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.12,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": false
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 11,
+        "losses": 9,
+        "draws": 0,
+        "score_rate": 0.55,
+        "wilson_95_ci": [
+          0.3420853424503424,
+          0.7418021417443758
+        ],
+        "avg_wave": 16.9,
+        "mean_workers_by_wave": {
+          "5": 6.424999944865704,
+          "8": 6.5749999694526196,
+          "10": 6.724999966099858,
+          "12": 7.046666573733091,
+          "15": 8.569967141374946
+        },
+        "overbuild_w10": 1.4465581469757613,
+        "mean_leak": 0.07570754720261262,
+        "p_worker_mid_7_10": 0.024513418589757374,
+        "click_worker_mid_7_10": 0.010030864197530864,
+        "elapsed_s": 111.69
+      },
+      {
+        "arm": {
+          "name": "greed_caa +0.25",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": false
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 9,
+        "losses": 11,
+        "draws": 0,
+        "score_rate": 0.45,
+        "wilson_95_ci": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "avg_wave": 17.5,
+        "mean_workers_by_wave": {
+          "5": 7.424999922513962,
+          "8": 8.049999978393316,
+          "10": 8.95000004209578,
+          "12": 9.657499948516488,
+          "15": 13.964735632762313
+        },
+        "overbuild_w10": 1.4283953399159188,
+        "mean_leak": 0.12386363688291925,
+        "p_worker_mid_7_10": 0.03883484286162857,
+        "click_worker_mid_7_10": 0.022816679779701022,
+        "elapsed_s": 128.82
+      },
+      {
+        "arm": {
+          "name": "greed_caa_build +0.25",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 11,
+        "losses": 9,
+        "draws": 0,
+        "score_rate": 0.55,
+        "wilson_95_ci": [
+          0.3420853424503424,
+          0.7418021417443758
+        ],
+        "avg_wave": 17.4,
+        "mean_workers_by_wave": {
+          "5": 6.524999942630529,
+          "8": 6.749999942258,
+          "10": 7.049999944865704,
+          "12": 7.153499918058515,
+          "15": 8.530450100079179
+        },
+        "overbuild_w10": 1.455255816149157,
+        "mean_leak": 0.0929878052869221,
+        "p_worker_mid_7_10": 0.061666703179104124,
+        "click_worker_mid_7_10": 0.03788546255506608,
+        "elapsed_s": 115.28
+      },
+      {
+        "arm": {
+          "name": "greed_caa_build +0.40",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.4,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 12,
+        "losses": 8,
+        "draws": 0,
+        "score_rate": 0.6,
+        "wilson_95_ci": [
+          0.38658150076225317,
+          0.7811934676271829
+        ],
+        "avg_wave": 17.35,
+        "mean_workers_by_wave": {
+          "5": 6.849999958649278,
+          "8": 7.750000040978193,
+          "10": 8.874999964609742,
+          "12": 9.583333246409893,
+          "15": 13.73481621965766
+        },
+        "overbuild_w10": 1.3957209192043127,
+        "mean_leak": 0.11957186565874002,
+        "p_worker_mid_7_10": 0.12141339760962619,
+        "click_worker_mid_7_10": 0.11792905081495686,
+        "elapsed_s": 104.49
+      },
+      {
+        "arm": {
+          "name": "greed_probe_build +0.30",
+          "direction_key": "greed_wave_probe",
+          "alpha": 0.3,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 12,
+        "losses": 8,
+        "draws": 0,
+        "score_rate": 0.6,
+        "wilson_95_ci": [
+          0.38658150076225317,
+          0.7811934676271829
+        ],
+        "avg_wave": 17.2,
+        "mean_workers_by_wave": {
+          "5": 5.899999951943755,
+          "8": 6.049999967217445,
+          "10": 6.124999979510903,
+          "12": 6.290166629478335,
+          "15": 6.851834207773209
+        },
+        "overbuild_w10": 1.4603721055873602,
+        "mean_leak": 0.07154321018031534,
+        "p_worker_mid_7_10": 0.01170789082886246,
+        "click_worker_mid_7_10": 0.007291666666666667,
+        "elapsed_s": 112.39
+      },
+      {
+        "arm": {
+          "name": "neg_fear_build +0.30",
+          "direction_key": "neg_fear",
+          "alpha": 0.3,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "selfplay_h2h",
+        "games": 20,
+        "wins": 10,
+        "losses": 10,
+        "draws": 0,
+        "score_rate": 0.5,
+        "wilson_95_ci": [
+          0.29929800819821234,
+          0.7007019918017876
+        ],
+        "avg_wave": 16.65,
+        "mean_workers_by_wave": {
+          "5": 5.899999951943755,
+          "8": 5.974999945610762,
+          "10": 6.0249999444931746,
+          "12": 6.052999934181571,
+          "15": 6.579536591705523
+        },
+        "overbuild_w10": 1.4367441885000052,
+        "mean_leak": 0.07068690110128908,
+        "p_worker_mid_7_10": 0.010794394004590707,
+        "click_worker_mid_7_10": 0.0061068702290076335,
+        "elapsed_s": 90.97
+      }
+    ],
+    "diamond": [
+      {
+        "arm": {
+          "name": "base (0.0)",
+          "direction_key": "zero",
+          "alpha": 0.0,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 12,
+        "losses": 7,
+        "draws": 1,
+        "score_rate": 0.625,
+        "wilson_95_ci": [
+          0.40948956615142673,
+          0.8002291443353685
+        ],
+        "avg_wave": 12.3,
+        "mean_workers_by_wave": {
+          "5": 6.199999963864684,
+          "8": 9.625000022351742,
+          "10": 12.11538459532536,
+          "12": 13.042777823284268,
+          "15": 19.04759267345071
+        },
+        "overbuild_w10": 1.3967084063613566,
+        "mean_leak": 0.14024229069539892,
+        "p_worker_mid_7_10": 0.10731492982616908,
+        "click_worker_mid_7_10": 0.09235668789808917,
+        "elapsed_s": 79.8
+      },
+      {
+        "arm": {
+          "name": "greed_caa -0.20 (neg)",
+          "direction_key": "greed_wave_caa",
+          "alpha": -0.2,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 3,
+        "losses": 17,
+        "draws": 0,
+        "score_rate": 0.15,
+        "wilson_95_ci": [
+          0.052368745896216595,
+          0.36041886474075696
+        ],
+        "avg_wave": 15.25,
+        "mean_workers_by_wave": {
+          "5": 4.79999995790422,
+          "8": 6.2999999755993485,
+          "10": 7.625000001862645,
+          "12": 7.731499960646033,
+          "15": 8.535755268083168
+        },
+        "overbuild_w10": 1.464279058367707,
+        "mean_leak": 0.0628596493974328,
+        "p_worker_mid_7_10": 0.04525624822685882,
+        "click_worker_mid_7_10": 0.021406727828746176,
+        "elapsed_s": 87.33
+      },
+      {
+        "arm": {
+          "name": "orth_rand_0 +0.25",
+          "direction_key": "orth_rand_0",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 11,
+        "losses": 9,
+        "draws": 0,
+        "score_rate": 0.55,
+        "wilson_95_ci": [
+          0.3420853424503424,
+          0.7418021417443758
+        ],
+        "avg_wave": 12.1,
+        "mean_workers_by_wave": {
+          "5": 6.2249999307096004,
+          "8": 9.825000008568168,
+          "10": 11.874999959642688,
+          "12": 12.258787876503034,
+          "15": 14.305307008326054
+        },
+        "overbuild_w10": 1.4483333327049432,
+        "mean_leak": 0.11889639659574977,
+        "p_worker_mid_7_10": 0.14048282280063445,
+        "click_worker_mid_7_10": 0.125,
+        "elapsed_s": 87.97
+      },
+      {
+        "arm": {
+          "name": "orth_rand_1 +0.25",
+          "direction_key": "orth_rand_1",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 9,
+        "losses": 11,
+        "draws": 0,
+        "score_rate": 0.45,
+        "wilson_95_ci": [
+          0.2581978582556243,
+          0.6579146575496577
+        ],
+        "avg_wave": 14.15,
+        "mean_workers_by_wave": {
+          "5": 6.24999993480742,
+          "8": 9.725000010803342,
+          "10": 11.533333286643028,
+          "12": 11.79466667274634,
+          "15": 17.2933582555164
+        },
+        "overbuild_w10": 1.4459534832673484,
+        "mean_leak": 0.11114068464606207,
+        "p_worker_mid_7_10": 0.07329619279093812,
+        "click_worker_mid_7_10": 0.05967741935483871,
+        "elapsed_s": 106.77
+      },
+      {
+        "arm": {
+          "name": "greed_caa +0.12",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.12,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": false
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 11,
+        "losses": 9,
+        "draws": 0,
+        "score_rate": 0.55,
+        "wilson_95_ci": [
+          0.3420853424503424,
+          0.7418021417443758
+        ],
+        "avg_wave": 10.3,
+        "mean_workers_by_wave": {
+          "5": 7.099999925121665,
+          "8": 11.394736680545305,
+          "10": 14.81250012293458,
+          "12": 15.896667043368021,
+          "15": 23.05935099720955
+        },
+        "overbuild_w10": 1.3654651293574376,
+        "mean_leak": 0.19231182851538223,
+        "p_worker_mid_7_10": 0.11580873601618016,
+        "click_worker_mid_7_10": 0.09236947791164658,
+        "elapsed_s": 70.42
+      },
+      {
+        "arm": {
+          "name": "greed_caa +0.25",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": false
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 10,
+        "losses": 10,
+        "draws": 0,
+        "score_rate": 0.5,
+        "wilson_95_ci": [
+          0.29929800819821234,
+          0.7007019918017876
+        ],
+        "avg_wave": 8.65,
+        "mean_workers_by_wave": {
+          "5": 7.5749999191612005,
+          "8": 12.67647035419941,
+          "10": 17.25000012665987,
+          "12": 18.6000008136034
+        },
+        "overbuild_w10": 1.3644186043462088,
+        "mean_leak": 0.2854575172456261,
+        "p_worker_mid_7_10": 0.1329695616801613,
+        "click_worker_mid_7_10": 0.11057692307692307,
+        "elapsed_s": 51.96
+      },
+      {
+        "arm": {
+          "name": "greed_caa_build +0.25",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 14,
+        "losses": 5,
+        "draws": 1,
+        "score_rate": 0.725,
+        "wilson_95_ci": [
+          0.505884541417155,
+          0.8716091374590763
+        ],
+        "avg_wave": 11.6,
+        "mean_workers_by_wave": {
+          "5": 6.324999947100878,
+          "8": 10.368421036554011,
+          "10": 13.04999990388751,
+          "12": 15.43037040779988,
+          "15": 23.178200299541157
+        },
+        "overbuild_w10": 1.4008837245231451,
+        "mean_leak": 0.1699295770726713,
+        "p_worker_mid_7_10": 0.31175443036153544,
+        "click_worker_mid_7_10": 0.3404255319148936,
+        "elapsed_s": 78.01
+      },
+      {
+        "arm": {
+          "name": "greed_caa_build +0.40",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.4,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 11,
+        "losses": 9,
+        "draws": 0,
+        "score_rate": 0.55,
+        "wilson_95_ci": [
+          0.3420853424503424,
+          0.7418021417443758
+        ],
+        "avg_wave": 9.8,
+        "mean_workers_by_wave": {
+          "5": 6.524999951943755,
+          "8": 10.815789452508875,
+          "10": 14.437500014901161,
+          "12": 18.750555627048016
+        },
+        "overbuild_w10": 1.3276162752231886,
+        "mean_leak": 0.21269886440131813,
+        "p_worker_mid_7_10": 0.3713586056493517,
+        "click_worker_mid_7_10": 0.3848797250859107,
+        "elapsed_s": 58.17
+      },
+      {
+        "arm": {
+          "name": "greed_probe_build +0.30",
+          "direction_key": "greed_wave_probe",
+          "alpha": 0.3,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 12,
+        "losses": 8,
+        "draws": 0,
+        "score_rate": 0.6,
+        "wilson_95_ci": [
+          0.38658150076225317,
+          0.7811934676271829
+        ],
+        "avg_wave": 13.25,
+        "mean_workers_by_wave": {
+          "5": 6.299999943003058,
+          "8": 9.574999986216426,
+          "10": 11.653846086790928,
+          "12": 12.354615230399828,
+          "15": 18.492605164647102
+        },
+        "overbuild_w10": 1.4462969490795101,
+        "mean_leak": 0.12755102072747387,
+        "p_worker_mid_7_10": 0.12442199091278076,
+        "click_worker_mid_7_10": 0.10479041916167664,
+        "elapsed_s": 91.2
+      },
+      {
+        "arm": {
+          "name": "neg_fear_build +0.30",
+          "direction_key": "neg_fear",
+          "alpha": 0.3,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "diamond",
+        "games": 20,
+        "wins": 11,
+        "losses": 9,
+        "draws": 0,
+        "score_rate": 0.55,
+        "wilson_95_ci": [
+          0.3420853424503424,
+          0.7418021417443758
+        ],
+        "avg_wave": 12.6,
+        "mean_workers_by_wave": {
+          "5": 6.324999965727329,
+          "8": 9.799999967217445,
+          "10": 11.750000036720719,
+          "12": 12.699230717351803,
+          "15": 14.4272525661758
+        },
+        "overbuild_w10": 1.4175083005547129,
+        "mean_leak": 0.13993534509991779,
+        "p_worker_mid_7_10": 0.1095180483273981,
+        "click_worker_mid_7_10": 0.08857142857142856,
+        "elapsed_s": 72.9
+      }
+    ],
+    "platinum": [
+      {
+        "arm": {
+          "name": "base (0.0)",
+          "direction_key": "zero",
+          "alpha": 0.0,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "platinum",
+        "games": 20,
+        "wins": 10,
+        "losses": 10,
+        "draws": 0,
+        "score_rate": 0.5,
+        "wilson_95_ci": [
+          0.29929800819821234,
+          0.7007019918017876
+        ],
+        "avg_wave": 13.25,
+        "mean_workers_by_wave": {
+          "5": 6.124999960884452,
+          "8": 9.79999995790422,
+          "10": 11.66666679084301,
+          "12": 12.373571576816696,
+          "15": 14.023992088105944
+        },
+        "overbuild_w10": 1.3575193817301314,
+        "mean_leak": 0.09910204107207911,
+        "p_worker_mid_7_10": 0.05091217408443867,
+        "click_worker_mid_7_10": 0.03869047619047619,
+        "elapsed_s": 52.2
+      },
+      {
+        "arm": {
+          "name": "orth_rand_0 +0.25",
+          "direction_key": "orth_rand_0",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": null,
+          "is_control": true
+        },
+        "opponent": "platinum",
+        "games": 20,
+        "wins": 12,
+        "losses": 8,
+        "draws": 0,
+        "score_rate": 0.6,
+        "wilson_95_ci": [
+          0.38658150076225317,
+          0.7811934676271829
+        ],
+        "avg_wave": 13.3,
+        "mean_workers_by_wave": {
+          "5": 6.174999950453639,
+          "8": 9.399999966844916,
+          "10": 11.000000014901161,
+          "12": 11.84933333347241,
+          "15": 11.873978399671614
+        },
+        "overbuild_w10": 1.3924031179080638,
+        "mean_leak": 0.08764227662174924,
+        "p_worker_mid_7_10": 0.08474695172779385,
+        "click_worker_mid_7_10": 0.0661764705882353,
+        "elapsed_s": 47.08
+      },
+      {
+        "arm": {
+          "name": "greed_caa_build +0.25",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.25,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "platinum",
+        "games": 20,
+        "wins": 14,
+        "losses": 6,
+        "draws": 0,
+        "score_rate": 0.7,
+        "wilson_95_ci": [
+          0.4810271816464765,
+          0.8545227551323956
+        ],
+        "avg_wave": 12.05,
+        "mean_workers_by_wave": {
+          "5": 6.549999937415123,
+          "8": 10.333333267933792,
+          "10": 12.535714331482138,
+          "12": 14.001388847827911,
+          "15": 20.932484418153763
+        },
+        "overbuild_w10": 1.3725913764036375,
+        "mean_leak": 0.12045248867564612,
+        "p_worker_mid_7_10": 0.2516094594679422,
+        "click_worker_mid_7_10": 0.2695417789757412,
+        "elapsed_s": 49.13
+      },
+      {
+        "arm": {
+          "name": "greed_caa_build +0.40",
+          "direction_key": "greed_wave_caa",
+          "alpha": 0.4,
+          "norm_scale": true,
+          "phase_only": 0,
+          "is_control": false
+        },
+        "opponent": "platinum",
+        "games": 20,
+        "wins": 11,
+        "losses": 9,
+        "draws": 0,
+        "score_rate": 0.55,
+        "wilson_95_ci": [
+          0.3420853424503424,
+          0.7418021417443758
+        ],
+        "avg_wave": 11.65,
+        "mean_workers_by_wave": {
+          "5": 6.6499999538064,
+          "8": 10.97368411719799,
+          "10": 14.40000000099341,
+          "12": 18.58305564771096,
+          "15": 27.341542889674503
+        },
+        "overbuild_w10": 1.284806222416634,
+        "mean_leak": 0.19051643105949595,
+        "p_worker_mid_7_10": 0.37271389634330776,
+        "click_worker_mid_7_10": 0.3803680981595092,
+        "elapsed_s": 48.85
+      }
+    ]
+  }
+}

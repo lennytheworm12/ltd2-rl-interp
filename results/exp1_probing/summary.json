@@ -1,0 +1,604 @@
+{
+  "n_samples": 1910,
+  "n_unique_games": 64,
+  "n_id_test_games": 20,
+  "sites": [
+    "after_input_proj",
+    "block_0",
+    "block_1",
+    "block_2",
+    "block_3",
+    "block_4",
+    "h_trunk",
+    "h_spatial",
+    "h_entity",
+    "h_wave_history",
+    "h_final"
+  ],
+  "concepts": {
+    "greed_wave": {
+      "n_valid": 1756,
+      "pos_rate": 0.49259681093394075,
+      "n_id_train": 1236,
+      "n_id_test": 520,
+      "n_ood_train": 1168,
+      "n_ood_test": 588,
+      "surface_id_auc": 0.768011998099311,
+      "surface_ood_auc": 0.5775875190258752,
+      "by_site": {
+        "after_input_proj": {
+          "id_probe_auc": 0.6897570681872179,
+          "id_caa_auc": 0.7800694939415538,
+          "ood_probe_auc": 0.5729375951293759,
+          "ood_caa_auc": 0.5572602739726028
+        },
+        "block_0": {
+          "id_probe_auc": 0.6924150629603231,
+          "id_caa_auc": 0.7590282727488715,
+          "ood_probe_auc": 0.5611415525114156,
+          "ood_caa_auc": 0.5455098934550989
+        },
+        "block_1": {
+          "id_probe_auc": 0.7006563316702306,
+          "id_caa_auc": 0.7579294369208838,
+          "ood_probe_auc": 0.5568949771689498,
+          "ood_caa_auc": 0.5652511415525114
+        },
+        "block_2": {
+          "id_probe_auc": 0.7010572582561179,
+          "id_caa_auc": 0.7630226894749346,
+          "ood_probe_auc": 0.5521004566210046,
+          "ood_caa_auc": 0.5869254185692543
+        },
+        "block_3": {
+          "id_probe_auc": 0.7083481824661441,
+          "id_caa_auc": 0.7638839391779519,
+          "ood_probe_auc": 0.5473668188736682,
+          "ood_caa_auc": 0.5972907153729072
+        },
+        "block_4": {
+          "id_probe_auc": 0.7150896887621763,
+          "id_caa_auc": 0.7473420052268948,
+          "ood_probe_auc": 0.5529071537290715,
+          "ood_caa_auc": 0.6036529680365297
+        },
+        "h_trunk": {
+          "id_probe_auc": 0.7397986457590877,
+          "id_caa_auc": 0.7134117367545735,
+          "ood_probe_auc": 0.6051750380517504,
+          "ood_caa_auc": 0.5923287671232876
+        },
+        "h_spatial": {
+          "id_probe_auc": 0.7845390829175576,
+          "id_caa_auc": 0.8220331432644333,
+          "ood_probe_auc": 0.5641552511415524,
+          "ood_caa_auc": 0.6435616438356164
+        },
+        "h_entity": {
+          "id_probe_auc": 0.6743139700641483,
+          "id_caa_auc": 0.5072018294131623,
+          "ood_probe_auc": 0.6114611872146118,
+          "ood_caa_auc": 0.5993759512937595
+        },
+        "h_wave_history": {
+          "id_probe_auc": 0.8205630791161795,
+          "id_caa_auc": 0.7806040627227369,
+          "ood_probe_auc": 0.6263850837138508,
+          "ood_caa_auc": 0.5586377473363775
+        },
+        "h_final": {
+          "id_probe_auc": 0.8029668567355666,
+          "id_caa_auc": 0.8382038488952246,
+          "ood_probe_auc": 0.6845814307458143,
+          "ood_caa_auc": 0.692572298325723
+        }
+      }
+    },
+    "greed_horizon": {
+      "n_valid": 1706,
+      "pos_rate": 0.4765533411488863,
+      "n_id_train": 1208,
+      "n_id_test": 498,
+      "n_ood_train": 1159,
+      "n_ood_test": 547,
+      "surface_id_auc": 0.7644873458792992,
+      "surface_ood_auc": 0.5679375531011045,
+      "by_site": {
+        "after_input_proj": {
+          "id_probe_auc": 0.7428131083711875,
+          "id_caa_auc": 0.799675535366645,
+          "ood_probe_auc": 0.5575615972812236,
+          "ood_caa_auc": 0.5656966864910791
+        },
+        "block_0": {
+          "id_probe_auc": 0.7397306943543153,
+          "id_caa_auc": 0.7645684620376377,
+          "ood_probe_auc": 0.5615760407816482,
+          "ood_caa_auc": 0.5553950722175022
+        },
+        "block_1": {
+          "id_probe_auc": 0.7504380272550293,
+          "id_caa_auc": 0.7668072680077871,
+          "ood_probe_auc": 0.5552463891248938,
+          "ood_caa_auc": 0.5471537807986407
+        },
+        "block_2": {
+          "id_probe_auc": 0.7535853341985723,
+          "id_caa_auc": 0.7812621674237509,
+          "ood_probe_auc": 0.552750637213254,
+          "ood_caa_auc": 0.5430543755310111
+        },
+        "block_3": {
+          "id_probe_auc": 0.7578682673588579,
+          "id_caa_auc": 0.7910123296560675,
+          "ood_probe_auc": 0.555161427357689,
+          "ood_caa_auc": 0.5427994902293968
+        },
+        "block_4": {
+          "id_probe_auc": 0.7589227774172616,
+          "id_caa_auc": 0.7676670992861778,
+          "ood_probe_auc": 0.5608326253186067,
+          "ood_caa_auc": 0.5426720475785897
+        },
+        "h_trunk": {
+          "id_probe_auc": 0.7792829331602855,
+          "id_caa_auc": 0.7350421804023362,
+          "ood_probe_auc": 0.5671197960917588,
+          "ood_caa_auc": 0.5443712829226848
+        },
+        "h_spatial": {
+          "id_probe_auc": 0.7760788449059053,
+          "id_caa_auc": 0.7563027255029202,
+          "ood_probe_auc": 0.5666312659303314,
+          "ood_caa_auc": 0.5620433305012744
+        },
+        "h_entity": {
+          "id_probe_auc": 0.6799886437378326,
+          "id_caa_auc": 0.49705548345230366,
+          "ood_probe_auc": 0.5077527612574342,
+          "ood_caa_auc": 0.5503186066270178
+        },
+        "h_wave_history": {
+          "id_probe_auc": 0.8245295262816352,
+          "id_caa_auc": 0.7846041531473069,
+          "ood_probe_auc": 0.5250955819881054,
+          "ood_caa_auc": 0.5116079014443501
+        },
+        "h_final": {
+          "id_probe_auc": 0.8177482154445165,
+          "id_caa_auc": 0.7744970798182998,
+          "ood_probe_auc": 0.6354715378079865,
+          "ood_caa_auc": 0.5507009345794392
+        }
+      }
+    },
+    "fear_leak": {
+      "n_valid": 1818,
+      "pos_rate": 0.24587458745874588,
+      "n_id_train": 1281,
+      "n_id_test": 537,
+      "n_ood_train": 1216,
+      "n_ood_test": 602,
+      "surface_id_auc": 0.8203846980442725,
+      "surface_ood_auc": 0.7970399155632316,
+      "by_site": {
+        "after_input_proj": {
+          "id_probe_auc": 0.6521598968407479,
+          "id_caa_auc": 0.6951070993624185,
+          "ood_probe_auc": 0.5986135098829399,
+          "ood_caa_auc": 0.650271061216657
+        },
+        "block_0": {
+          "id_probe_auc": 0.6563507414571245,
+          "id_caa_auc": 0.6796690307328604,
+          "ood_probe_auc": 0.6048383227787373,
+          "ood_caa_auc": 0.6451496833621186
+        },
+        "block_1": {
+          "id_probe_auc": 0.6514614227380184,
+          "id_caa_auc": 0.6776810659789383,
+          "ood_probe_auc": 0.6208741124544234,
+          "ood_caa_auc": 0.6475124736135099
+        },
+        "block_2": {
+          "id_probe_auc": 0.6589834515366431,
+          "id_caa_auc": 0.6787019127444658,
+          "ood_probe_auc": 0.6245082517750913,
+          "ood_caa_auc": 0.6619051045864518
+        },
+        "block_3": {
+          "id_probe_auc": 0.672147001934236,
+          "id_caa_auc": 0.6704455906583566,
+          "ood_probe_auc": 0.6355186144693916,
+          "ood_caa_auc": 0.6717040875071963
+        },
+        "block_4": {
+          "id_probe_auc": 0.6706784153592664,
+          "id_caa_auc": 0.6438319363851278,
+          "ood_probe_auc": 0.6395725388601036,
+          "ood_caa_auc": 0.6589066398004222
+        },
+        "h_trunk": {
+          "id_probe_auc": 0.6609535066981876,
+          "id_caa_auc": 0.6173615588509206,
+          "ood_probe_auc": 0.6109312032239493,
+          "ood_caa_auc": 0.65016311648436
+        },
+        "h_spatial": {
+          "id_probe_auc": 0.6970144709506412,
+          "id_caa_auc": 0.6633444372806077,
+          "ood_probe_auc": 0.6638720974860871,
+          "ood_caa_auc": 0.6239685281136058
+        },
+        "h_entity": {
+          "id_probe_auc": 0.6941847553549682,
+          "id_caa_auc": 0.6327011247224013,
+          "ood_probe_auc": 0.6878718096334677,
+          "ood_caa_auc": 0.6580310880829017
+        },
+        "h_wave_history": {
+          "id_probe_auc": 0.7808403180743606,
+          "id_caa_auc": 0.6677591518017051,
+          "ood_probe_auc": 0.7292326328919594,
+          "ood_caa_auc": 0.6525798791018997
+        },
+        "h_final": {
+          "id_probe_auc": 0.7689841679203382,
+          "id_caa_auc": 0.7119958449745682,
+          "ood_probe_auc": 0.7132028401458453,
+          "ood_caa_auc": 0.6990021109192094
+        }
+      }
+    },
+    "aggression_send": {
+      "n_valid": 1910,
+      "pos_rate": 0.9984293193717277,
+      "n_id_train": 1342,
+      "n_id_test": 568,
+      "n_ood_train": 1255,
+      "n_ood_test": 655,
+      "surface_id_auc": 0.7001763668430335,
+      "surface_ood_auc": null,
+      "by_site": {
+        "after_input_proj": {
+          "id_probe_auc": 0.49470899470899465,
+          "id_caa_auc": 0.49382716049382713,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "block_0": {
+          "id_probe_auc": 0.47883597883597884,
+          "id_caa_auc": 0.5343915343915344,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "block_1": {
+          "id_probe_auc": 0.562610229276896,
+          "id_caa_auc": 0.5555555555555556,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "block_2": {
+          "id_probe_auc": 0.5608465608465608,
+          "id_caa_auc": 0.5149911816578483,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "block_3": {
+          "id_probe_auc": 0.5537918871252204,
+          "id_caa_auc": 0.47619047619047616,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "block_4": {
+          "id_probe_auc": 0.5908289241622575,
+          "id_caa_auc": 0.3844797178130511,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "h_trunk": {
+          "id_probe_auc": 0.6472663139329806,
+          "id_caa_auc": 0.2839506172839506,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "h_spatial": {
+          "id_probe_auc": 0.8095238095238095,
+          "id_caa_auc": 0.7336860670194003,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "h_entity": {
+          "id_probe_auc": 0.9576719576719577,
+          "id_caa_auc": 0.8694885361552028,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "h_wave_history": {
+          "id_probe_auc": 0.6763668430335097,
+          "id_caa_auc": 0.8130511463844797,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        },
+        "h_final": {
+          "id_probe_auc": 0.8218694885361552,
+          "id_caa_auc": 0.9347442680776014,
+          "ood_probe_auc": null,
+          "ood_caa_auc": null
+        }
+      }
+    },
+    "opp_hidden_econ": {
+      "n_valid": 1536,
+      "pos_rate": 0.4850260416666667,
+      "n_id_train": 1098,
+      "n_id_test": 438,
+      "n_ood_train": 1014,
+      "n_ood_test": 522,
+      "surface_id_auc": 0.8058737458193981,
+      "surface_ood_auc": 0.8631768635724333,
+      "by_site": {
+        "after_input_proj": {
+          "id_probe_auc": 0.8271321070234114,
+          "id_caa_auc": 0.7964882943143812,
+          "ood_probe_auc": 0.684467299578059,
+          "ood_caa_auc": 0.8965805203938115
+        },
+        "block_0": {
+          "id_probe_auc": 0.8315426421404681,
+          "id_caa_auc": 0.7999372909698996,
+          "ood_probe_auc": 0.6766877637130801,
+          "ood_caa_auc": 0.9124912095639943
+        },
+        "block_1": {
+          "id_probe_auc": 0.8309991638795986,
+          "id_caa_auc": 0.7970944816053511,
+          "ood_probe_auc": 0.6779623769338959,
+          "ood_caa_auc": 0.9107331223628691
+        },
+        "block_2": {
+          "id_probe_auc": 0.8360158862876255,
+          "id_caa_auc": 0.8004598662207357,
+          "ood_probe_auc": 0.6957630098452884,
+          "ood_caa_auc": 0.9134142053445852
+        },
+        "block_3": {
+          "id_probe_auc": 0.8377717391304347,
+          "id_caa_auc": 0.8081521739130435,
+          "ood_probe_auc": 0.7002021800281293,
+          "ood_caa_auc": 0.9091947960618846
+        },
+        "block_4": {
+          "id_probe_auc": 0.8388168896321071,
+          "id_caa_auc": 0.815698160535117,
+          "ood_probe_auc": 0.7012570323488045,
+          "ood_caa_auc": 0.8507823488045008
+        },
+        "h_trunk": {
+          "id_probe_auc": 0.822178093645485,
+          "id_caa_auc": 0.803428093645485,
+          "ood_probe_auc": 0.7569004922644162,
+          "ood_caa_auc": 0.8256417018284107
+        },
+        "h_spatial": {
+          "id_probe_auc": 0.7852842809364549,
+          "id_caa_auc": 0.5963210702341137,
+          "ood_probe_auc": 0.7217387482419129,
+          "ood_caa_auc": 0.033183895921237695
+        },
+        "h_entity": {
+          "id_probe_auc": 0.6288252508361204,
+          "id_caa_auc": 0.5625209030100334,
+          "ood_probe_auc": 0.462992264416315,
+          "ood_caa_auc": 0.3458157524613221
+        },
+        "h_wave_history": {
+          "id_probe_auc": 0.8722826086956523,
+          "id_caa_auc": 0.7532190635451504,
+          "ood_probe_auc": 0.8252241561181436,
+          "ood_caa_auc": 0.3472441983122363
+        },
+        "h_final": {
+          "id_probe_auc": 0.8529264214046822,
+          "id_caa_auc": 0.6621446488294315,
+          "ood_probe_auc": 0.80639064697609,
+          "ood_caa_auc": 0.14029535864978904
+        }
+      }
+    },
+    "planning_adv": {
+      "n_valid": 1558,
+      "pos_rate": 0.32541720154043646,
+      "n_id_train": 1108,
+      "n_id_test": 450,
+      "n_ood_train": 1069,
+      "n_ood_test": 489,
+      "surface_id_auc": 0.6199119911991198,
+      "surface_ood_auc": 0.7895830398647697,
+      "by_site": {
+        "after_input_proj": {
+          "id_probe_auc": 0.5412541254125413,
+          "id_caa_auc": 0.5416133450079702,
+          "ood_probe_auc": 0.5772644034371037,
+          "ood_caa_auc": 0.7223552613044091
+        },
+        "block_0": {
+          "id_probe_auc": 0.5319817696055319,
+          "id_caa_auc": 0.5372578074133944,
+          "ood_probe_auc": 0.5759966192421468,
+          "ood_caa_auc": 0.7480631074799268
+        },
+        "block_1": {
+          "id_probe_auc": 0.5298040008082441,
+          "id_caa_auc": 0.538762039469253,
+          "ood_probe_auc": 0.5840963515988167,
+          "ood_caa_auc": 0.7489787293985068
+        },
+        "block_2": {
+          "id_probe_auc": 0.5554882018814127,
+          "id_caa_auc": 0.5390090029411104,
+          "ood_probe_auc": 0.5784617551767854,
+          "ood_caa_auc": 0.7467953232849698
+        },
+        "block_3": {
+          "id_probe_auc": 0.5730899620574302,
+          "id_caa_auc": 0.5452728946364024,
+          "ood_probe_auc": 0.5903648401183266,
+          "ood_caa_auc": 0.7431328356106494
+        },
+        "block_4": {
+          "id_probe_auc": 0.5764576457645765,
+          "id_caa_auc": 0.5485058709952628,
+          "ood_probe_auc": 0.6077616565713481,
+          "ood_caa_auc": 0.7239047753204677
+        },
+        "h_trunk": {
+          "id_probe_auc": 0.5385375272221099,
+          "id_caa_auc": 0.5457443703554029,
+          "ood_probe_auc": 0.6721369206930553,
+          "ood_caa_auc": 0.7108747710945204
+        },
+        "h_spatial": {
+          "id_probe_auc": 0.5420174670528277,
+          "id_caa_auc": 0.5196784984620911,
+          "ood_probe_auc": 0.6154387941963657,
+          "ood_caa_auc": 0.5976898154669672
+        },
+        "h_entity": {
+          "id_probe_auc": 0.5413663815361128,
+          "id_caa_auc": 0.6404436362003547,
+          "ood_probe_auc": 0.5652908860402872,
+          "ood_caa_auc": 0.48020848006761513
+        },
+        "h_wave_history": {
+          "id_probe_auc": 0.7867133652140725,
+          "id_caa_auc": 0.6201477290586201,
+          "ood_probe_auc": 0.6744964079447809,
+          "ood_caa_auc": 0.6226581208620933
+        },
+        "h_final": {
+          "id_probe_auc": 0.5881322826160167,
+          "id_caa_auc": 0.5922857591881636,
+          "ood_probe_auc": 0.7126355824764052,
+          "ood_caa_auc": 0.5496548809691506
+        }
+      }
+    }
+  },
+  "cosine_matrix_probe_h_final": {
+    "greed_wave": {
+      "greed_wave": 1.0000000000000002,
+      "greed_horizon": 0.35613770333671435,
+      "fear_leak": -0.03916058538884255,
+      "aggression_send": -0.01011796967692121,
+      "opp_hidden_econ": 0.09126793721500183,
+      "planning_adv": 0.02731056886008092
+    },
+    "greed_horizon": {
+      "greed_wave": 0.35613770333671435,
+      "greed_horizon": 1.0,
+      "fear_leak": -0.08662564644617263,
+      "aggression_send": 0.029704034348522233,
+      "opp_hidden_econ": 0.09660041906750161,
+      "planning_adv": -0.0013415764292653044
+    },
+    "fear_leak": {
+      "greed_wave": -0.03916058538884255,
+      "greed_horizon": -0.08662564644617263,
+      "fear_leak": 1.0,
+      "aggression_send": 0.001102889166977883,
+      "opp_hidden_econ": 0.01917173674491174,
+      "planning_adv": 0.046222899040739666
+    },
+    "aggression_send": {
+      "greed_wave": -0.01011796967692121,
+      "greed_horizon": 0.029704034348522233,
+      "fear_leak": 0.001102889166977883,
+      "aggression_send": 1.0000000000000002,
+      "opp_hidden_econ": -0.06733143257409334,
+      "planning_adv": -0.03429276672086558
+    },
+    "opp_hidden_econ": {
+      "greed_wave": 0.09126793721500183,
+      "greed_horizon": 0.09660041906750161,
+      "fear_leak": 0.01917173674491174,
+      "aggression_send": -0.06733143257409334,
+      "opp_hidden_econ": 1.0,
+      "planning_adv": -0.29281007735899317
+    },
+    "planning_adv": {
+      "greed_wave": 0.02731056886008092,
+      "greed_horizon": -0.0013415764292653044,
+      "fear_leak": 0.046222899040739666,
+      "aggression_send": -0.03429276672086558,
+      "opp_hidden_econ": -0.29281007735899317,
+      "planning_adv": 1.0000000000000002
+    }
+  },
+  "cosine_matrix_caa_h_final": {
+    "greed_wave": {
+      "greed_wave": 1.0,
+      "greed_horizon": 0.985157095034871,
+      "fear_leak": 0.698883417664935,
+      "aggression_send": 0.3473768355421286,
+      "opp_hidden_econ": 0.9163862231369355,
+      "planning_adv": -0.06603694488771589
+    },
+    "greed_horizon": {
+      "greed_wave": 0.985157095034871,
+      "greed_horizon": 1.0000000000000002,
+      "fear_leak": 0.7393915867259437,
+      "aggression_send": 0.34583673417281696,
+      "opp_hidden_econ": 0.9072746092634115,
+      "planning_adv": -0.08671499380102031
+    },
+    "fear_leak": {
+      "greed_wave": 0.698883417664935,
+      "greed_horizon": 0.7393915867259437,
+      "fear_leak": 1.0,
+      "aggression_send": 0.3270441178100117,
+      "opp_hidden_econ": 0.6770778341604915,
+      "planning_adv": 0.0185932285795748
+    },
+    "aggression_send": {
+      "greed_wave": 0.3473768355421286,
+      "greed_horizon": 0.34583673417281696,
+      "fear_leak": 0.3270441178100117,
+      "aggression_send": 1.0,
+      "opp_hidden_econ": 0.39177336989028505,
+      "planning_adv": 0.1536146815397785
+    },
+    "opp_hidden_econ": {
+      "greed_wave": 0.9163862231369355,
+      "greed_horizon": 0.9072746092634115,
+      "fear_leak": 0.6770778341604915,
+      "aggression_send": 0.39177336989028505,
+      "opp_hidden_econ": 1.0,
+      "planning_adv": -0.26818165390730947
+    },
+    "planning_adv": {
+      "greed_wave": -0.06603694488771589,
+      "greed_horizon": -0.08671499380102031,
+      "fear_leak": 0.0185932285795748,
+      "aggression_send": 0.1536146815397785,
+      "opp_hidden_econ": -0.26818165390730947,
+      "planning_adv": 1.0
+    }
+  },
+  "champion_ckpt": "snap_upd_00300.pt",
+  "elapsed_s": 365.63,
+  "cos_with_W_worker_minus_build": {
+    "greed_wave_probe": 0.03844214603304863,
+    "greed_wave_caa": 0.4746754467487335,
+    "greed_horizon_probe": 0.0013054488226771355,
+    "greed_horizon_caa": 0.43596649169921875,
+    "fear_leak_probe": -0.0026399679481983185,
+    "fear_leak_caa": 0.17943912744522095,
+    "aggression_send_probe": -0.07266370952129364,
+    "aggression_send_caa": 0.043194472789764404,
+    "opp_hidden_econ_probe": 0.017716392874717712,
+    "opp_hidden_econ_caa": 0.2186584174633026,
+    "planning_adv_probe": -0.020758789032697678,
+    "planning_adv_caa": 0.07575549185276031
+  }
+}

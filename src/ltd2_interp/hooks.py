@@ -208,6 +208,36 @@ def sample_orthogonal_controls(
     return (orth / orth_norms) * norm
 
 
+HOOK_SITES: tuple[str, ...] = (
+    "after_input_proj",
+    "block_0",
+    "block_1",
+    "block_2",
+    "block_3",
+    "block_4",
+    "h_trunk",
+    "h_spatial",
+    "h_entity",
+    "h_wave_history",
+    "h_final",
+)
+
+
+def extract_site_activations(decomposed: DecomposedForward) -> dict[str, torch.Tensor]:
+    """Returns a flat `{site_name: (B, H) float32 tensor}` view of all residual hook sites."""
+    out: dict[str, torch.Tensor] = {
+        "after_input_proj": decomposed.after_input_proj.float(),
+    }
+    for i, blk in enumerate(decomposed.block_outputs):
+        out[f"block_{i}"] = blk.float()
+    out["h_trunk"] = decomposed.h_trunk.float()
+    out["h_spatial"] = decomposed.h_spatial.float()
+    out["h_entity"] = decomposed.h_entity.float()
+    out["h_wave_history"] = decomposed.h_wave_history.float()
+    out["h_final"] = decomposed.h_final.float()
+    return out
+
+
 class SteeringContext:
     """Context manager injecting an additive steering vector into `model`'s 640-d residual `h`.
 
@@ -222,6 +252,7 @@ class SteeringContext:
         alpha: float = 1.0,
         norm_scale: bool = False,
         erase_projection: bool = False,
+        phase_only: int | None = None,
     ) -> None:
         self.model = model
         self.direction = direction.detach().float().reshape(-1)
@@ -232,6 +263,7 @@ class SteeringContext:
         self.alpha = float(alpha)
         self.norm_scale = bool(norm_scale)
         self.erase_projection = bool(erase_projection)
+        self.phase_only = phase_only
         self._orig_encode: Any = None
         self._active = False
 
@@ -246,6 +278,7 @@ class SteeringContext:
         alpha = self.alpha
         norm_scale = self.norm_scale
         erase_projection = self.erase_projection
+        phase_only = self.phase_only
 
         def _steered_encode(
             obs: torch.Tensor,
@@ -256,16 +289,25 @@ class SteeringContext:
             h_f = h.float()
             vec = d_raw.to(device=h.device, dtype=torch.float32)
             unit = d_unit.to(device=h.device, dtype=torch.float32)
+            if phase_only is not None:
+                # obs[:, 1:5] is one-hot [Build=0, Combat=1, Intermission=2, Over=3].
+                row_gate = (obs[:, 1 + int(phase_only)] > 0.5).to(dtype=torch.float32).unsqueeze(-1)
+            else:
+                row_gate = None
+
+            delta = torch.zeros_like(h_f)
             if erase_projection and d_norm > 1e-12:
                 proj = (h_f @ unit).unsqueeze(-1) * unit.unsqueeze(0)
-                h_f = h_f - proj
+                delta = delta - proj
             if alpha != 0.0:
                 if norm_scale and d_norm > 1e-12:
                     scale = h_f.norm(dim=-1, keepdim=True)
-                    h_f = h_f + alpha * scale * unit.unsqueeze(0)
+                    delta = delta + alpha * scale * unit.unsqueeze(0)
                 else:
-                    h_f = h_f + alpha * vec.unsqueeze(0)
-            return h_f.to(dtype=h.dtype), cell_feats
+                    delta = delta + alpha * vec.unsqueeze(0)
+            if row_gate is not None:
+                delta = delta * row_gate
+            return (h_f + delta).to(dtype=h.dtype), cell_feats
 
         self.model.encode_with_spatial = _steered_encode  # type: ignore[method-assign]
         self._active = True

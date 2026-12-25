@@ -15,8 +15,8 @@ If we train a neural network from win/loss outcomes alone to play Legion TD 2—
 | Experiment | Target Question | Method | Status |
 | :--- | :--- | :--- | :--- |
 | **Exp 0** | **Why does `v2+ u=300` stop pushing workers and lose to greedy humans?** | 5-hypothesis longitudinal trajectory (`u=0→300`), `aux_leak_head` fear calibration (`N=4,356`), exact `snapshot_env` counterfactual branching (`W1`/`B1`/`P1`/`W_econ` across 4 opponent tiers), exact 4-subsystem additive logit attribution, and synthetic `obs[workers/income/value]` sweeps | **Complete** (`results/exp0_worker_ceiling/`) |
-| **Exp 1** | **Emergent Strategic Concept Probing (`Greed`, `Fear`, `Aggression`, `Opponent Modeling`, `Planning`)** | Linear probes & CAA directions across all 5 ResBlocks + 4 additive streams, evaluated on held-out seeds and cross-opponent OOD splits | Planned |
-| **Exp 2** | **Causal Playstyle Steering Without Retraining** | `SteeringContext` (`α`-sweeps + directional erasure + norm-matched random orthogonal controls) evaluated end-to-end in the deterministic 2v2 simulator | Ready (`hooks.py`) |
+| **Exp 1** | **Emergent Strategic Concept Probing (`Greed`, `Fear`, `Aggression`, `Opponent Modeling`, `Planning`)** | Linear probes & wave-matched CAA across all 5 ResBlocks + 4 additive streams (`1,910` Build decisions / `64` disjoint games), evaluated on held-out ID seeds, surface-scalar baselines, and cross-opponent OOD splits | **Complete** (`results/exp1_probing/`) |
+| **Exp 2** | **Causal Playstyle Steering Without Retraining** | Norm-scaled `SteeringContext` (full-game & Build-only `phase_only=0`) + negative steering + matched-norm orthogonal random controls on `20` mirror-paired held-out 2v2 games/arm across `selfplay_h2h`, `DiamondBot`, and `PlatinumBot` | **Complete** (`results/exp2_steering/`) |
 | **Exp 3** | **Independent Discovery Control** | Compare representations of soft-distilled `v2+` vs a **from-scratch pure RL control** (zero BC / GM demonstrations) | Planned |
 
 ---
@@ -90,19 +90,70 @@ Full report and JSONL IR: [`results/exp0_worker_ceiling/report.md`](results/exp0
 
 ---
 
+## Experiment 1 Results: Emergent Strategic Representations (`u=300`)
+
+Full report: [`results/exp1_probing/report.md`](results/exp1_probing/report.md) · [`summary.json`](results/exp1_probing/summary.json)
+
+Probed `1,910` Build-phase decisions across `64` disjoint 2v2 games (`20` held-out ID test games; OOD trained strictly on `{selfplay, platinum}` and evaluated on unseen `{diamond, expert}`):
+
+| Concept | N (Pos%) | Surface HUD ID | `h_final` Probe ID | `h_final` CAA ID | Peak Stream (ID Probe) | Surface HUD OOD | `h_final` Probe OOD |
+| :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: |
+| `greed_wave` | 1756 (49%) | 0.768 | **0.803** | **0.838** | `h_wave_history` (**0.821**) | 0.578 | **0.685** (`+0.107`) |
+| `greed_horizon` *(+2 wkrs / 2 waves)* | 1706 (48%) | 0.764 | **0.818** | 0.774 | `h_wave_history` (**0.825**) | 0.568 | **0.635** (`+0.067`) |
+| `fear_leak` *(>5% actual leak)* | 1818 (25%) | 0.820 | 0.769 | 0.712 | `h_wave_history` (**0.781**) | 0.797 | 0.713 |
+| `opp_hidden_econ` *(fog-of-war enemy wkrs)* | 1536 (49%) | 0.806 | **0.853** | 0.662 | `h_wave_history` (**0.872**) | 0.863 | **0.806** |
+| `planning_adv` *(income lead +3 waves)* | 1558 (33%) | 0.620 | 0.588 | 0.592 | `h_wave_history` (**0.787**) | 0.790 | 0.713 |
+
+### Key Experiment 1 Findings
+1. **The 12-Wave History Transformer (`h_wave_history`) is `u=300`'s emergent strategic hub:** It is the single highest-AUROC module for **all five** strategic concepts—most strikingly `planning_adv` (future economic lead 3 waves ahead), which sits near chance in `h_trunk` (`0.539`), `h_spatial` (`0.542`), and `h_entity` (`0.541`) before jumping to **`0.787`** inside `h_wave_history` (`+0.167` above HUD scalars).
+2. **Disentangled linear probes vs action-aligned CAA:** Linear probe weights separate `Greed`, `Fear`, `Opponent Modeling`, and `Planning` into **nearly orthogonal subspaces** (`|cos| < 0.10`, except `opp_hidden_econ` vs `planning_adv` at `-0.293`), while wave-matched `greed_wave_caa` aligns strongly with `action_type_head`'s `(W_worker - W_build)` readout (`cos = +0.475`, vs `+0.038` for `greed_wave_probe` and `-0.003` for `fear_leak_probe`).
+
+---
+
+## Experiment 2 Results: Causal Playstyle Steering Without Retraining (`u=300`)
+
+Full report: [`results/exp2_steering/report.md`](results/exp2_steering/report.md) · [`summary.json`](results/exp2_steering/summary.json)
+
+Evaluated norm-scaled residual steering at `h_final` (`0` weight updates) across **`20` mirror-paired held-out 2v2 games/arm** (same match seeds played on both West and East so `base (0.0)` scores an exact `50.0%` in `selfplay_h2h`).
+
+### Aggregate Score & Worker Scaling (`greed_caa_build +0.25` Wins 3/3 Regimes!)
+
+| Arm (`0` weight updates) | Phase | `selfplay_h2h` Score (W10 / W15) | `DiamondBot (+10)` Score (W10 / W15) | `PlatinumBot (+0)` Score (W10 / W15) | **60-Game Aggregate** |
+| :--- | :--- | :--- | :--- | :--- | ---: |
+| `base (0.0)` *(anchor)* | All | `50.0%` (`5.97` / `6.96`) | `62.5%` (`12.12` / `19.05`) | `50.0%` (`11.67` / `14.02`) | **54.2%** (`32.5/60`) |
+| `greed_caa -0.20` *(negative ctrl)* | All | **`25.0%`** (`4.40` / `4.64`) | **`15.0%`** (`7.63` / `8.54`) | — | — |
+| `orth_rand_0 +0.25` *(random ctrl)* | All | `35.0%` (`6.02` / `6.49`) | `55.0%` (`11.87` / `14.31`) | `60.0%` (`11.00` / `11.87`) | **50.0%** (`30.0/60`) |
+| `orth_rand_1 +0.25` *(random ctrl)* | All | `45.0%` (`5.95` / `6.11`) | `45.0%` (`11.53` / `17.29`) | — | — |
+| **`greed_caa_build +0.25`** | **Build** | **`55.0%`** (`7.05` / `8.53`) | **`72.5%`** (`13.05` / **`23.18`**) | **`70.0%`** (`12.54` / **`20.93`**) | **65.8% (`+11.7%`)** |
+| `greed_caa_build +0.40` | Build | **`60.0%`** (`8.87` / **`13.73`**) | `55.0%` (`14.44` / —, OB `1.33x`) | `55.0%` (`14.40` / **`27.34`**, OB `1.28x`) | **56.7%** (`34.0/60`) |
+| `neg_fear_build +0.30` | Build | `50.0%` (`6.02` / `6.58`) | `55.0%` (`11.75` / `14.43`) | — | — |
+
+### Key Experiment 2 Takeaways
+1. **Clean bidirectional causal control over economic greed with zero weight updates:** Steering `greed_wave_caa` negatively (`-0.20`) crushes W10 workers (`5.97 → 4.40` in self-play, `12.12 → 7.63` vs Diamond) and collapses win rate (`15.0%` vs Diamond); matched-norm orthogonal random controls (`+0.25`) produce **zero worker shift** (`6.02 / 5.95`) and lose win rate (`50.0%` aggregate); steering positively (`+0.25` to `+0.40`) **doubles Wave-15 workers** (`6.96 → 13.73` in self-play; `14.02 → 27.34` vs Platinum) and lifts `P(W | 7–10)` up to **8.6×** (`1.4% → 12.1%` in self-play; `5.1% → 37.3%` vs Platinum).
+2. **Build-phase surgical gating (`phase_only=0`) beats all-phase steering and lifts win rate across all 3 opponents:** Leaving Combat phase unperturbed prevents distorting merc/pass decisions—`greed_caa_build +0.25` lifts `selfplay_h2h` (`50.0% → 55.0%`, `+0.40 → 60.0%`), `DiamondBot` (**`62.5% → 72.5%`**, `+10.0%`), and `PlatinumBot` (**`50.0% → 70.0%`**, `+20.0%`) for **`+11.7%`** aggregate gain (`65.8%` vs `54.2%`) with **zero retraining**.
+3. **Suppressing `Fear` (`neg_fear_build +0.30`) does NOT move workers (`6.02` vs `5.97`, `11.75` vs `12.12`):** Directly confirms Experiment 0's conclusion—the ceiling is driven by the `Greed`/economic-readout axis, not `Fear` miscalibration.
+
+---
+
 ## Quickstart & Reproducibility
 
 ```powershell
 # Install editable alongside ltd2-rl and ltd2_env_rs
 pip install -e . --no-build-isolation --no-deps
 
-# Run hermetic unit tests (IR invariants, additive decomposition, SteeringContext, orthogonal controls)
+# Run hermetic unit tests (IR invariants, additive decomposition, SteeringContext, orthogonal controls, probing)
 python -m pytest -q
 
-# Re-run Experiment 0 on CUDA (~15-35 min depending on games/states)
+# Re-run Experiment 0 (5-hypothesis diagnosis of the worker ceiling)
 python -u scripts/run_exp0_ceiling.py `
   --map ..\ltd2-rl-sim\extracted\legiontd2_2v2 `
   --runs-dir ..\ltd2-rl\runs `
   --out-dir results/exp0_worker_ceiling `
   --traj-games 16 --cal-games 16 --cf-games 32 --cf-states 48 --device cuda
+
+# Re-run Experiment 1 (11-site probing) + Experiment 2 (mirror-paired causal steering)
+python -u scripts/run_exp1_and_exp2.py `
+  --map ..\ltd2-rl-sim\extracted\legiontd2_2v2 `
+  --ckpt ..\ltd2-rl\runs\ppo_2v2_v2plus_diamond_push\checkpoints\snap_upd_00300.pt `
+  --out-root results --probe-games 16 --steer-games 20 --device cuda
 ```

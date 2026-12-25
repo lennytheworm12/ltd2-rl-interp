@@ -10,6 +10,7 @@ data/
 *.bin
 *.safetensors
 *.npz
+results/**/leak_calibration.jsonl
 
 # Secrets and virtual environments
 .env
