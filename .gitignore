@@ -1,0 +1,27 @@
+# Model weights, raw activation caches, and local scratch runs
+checkpoints/
+models/
+runs/
+artifacts/
+data/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.npz
+
+# Secrets and virtual environments
+.env
+.env.*
+.venv/
+venv/
+
+# Python caches and packaging artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+dist/
+build/
+*.egg-info/
